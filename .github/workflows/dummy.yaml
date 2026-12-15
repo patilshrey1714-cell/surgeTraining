@@ -1,0 +1,22 @@
+name: Dummy Self-Hosted Workflow
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  run-on-laptop:
+    name: Execute Dummy Job on Laptop Runner
+    runs-on: self-hosted
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify runner environment
+        run: |
+          echo "Running on Windows self-hosted runner"
+          hostname
+          whoami
+          ./scripts/verify-runner.sh
